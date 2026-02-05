@@ -1,0 +1,23 @@
+{% extends "admin_layout.html" %}
+{% block title %}管理 - 通報{% endblock %}
+{% block admin_content %}
+  <h1>通報</h1>
+  {% for r in reports %}
+    <div class="card">
+      <div class="deal__meta">
+        <span class="badge badge--danger">deal_id={{ r.deal_id }}</span>
+        <span>{{ r.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+        {% if r.created_ip %}<span style="color: var(--muted);">ip={{ r.created_ip }}</span>{% endif %}
+      </div>
+      <div><strong>{{ r.reason or '（理由なし）' }}</strong></div>
+      {% if r.details %}<div style="color: var(--muted);">{{ r.details }}</div>{% endif %}
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <a class="badge" href="/deals/{{ r.deal_id }}" target="_blank">表示</a>
+        <form method="post" action="/admin/deals/{{ r.deal_id }}/hide">
+          <button type="submit" class="btn-danger">Dealを非表示</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+{% endblock %}
+

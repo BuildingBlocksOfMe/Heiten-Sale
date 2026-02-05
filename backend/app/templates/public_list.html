@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}一覧 - 閉店・在庫一掃セール速報{% endblock %}
+{% block content %}
+  <h1>新着セール</h1>
+
+  <div class="card">
+    <form method="get" action="/" class="grid2">
+      <div>
+        <label>キーワード</label>
+        <input type="text" name="q" value="{{ q or '' }}" placeholder="例: 閉店セール 在庫一掃" />
+      </div>
+      <div>
+        <label>都道府県</label>
+        <select name="prefecture">
+          <option value="" {% if not prefecture %}selected{% endif %}>すべて</option>
+          <option value="未設定" {% if prefecture == "未設定" %}selected{% endif %}>未設定</option>
+          {% for p in prefecture_options %}
+            <option value="{{ p }}" {% if prefecture == p %}selected{% endif %}>{{ p }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>終了を含める</label>
+        <select name="include_expired">
+          <option value="0" {% if not include_expired %}selected{% endif %}>含めない</option>
+          <option value="1" {% if include_expired %}selected{% endif %}>含める</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:flex-end;">
+        <button type="submit">検索</button>
+      </div>
+    </form>
+  </div>
+
+  {% if deals|length == 0 %}
+    <p>該当する情報がありません。</p>
+  {% endif %}
+
+  {% for d in deals %}
+    <article class="card deal {% if d.is_expired %}deal--expired{% endif %}">
+      <div class="deal__meta">
+        {% if d.is_expired %}
+          <span class="badge badge--expired">終了</span>
+        {% endif %}
+        {% if d.prefecture %}
+          <span class="badge">{{ d.prefecture }}</span>
+        {% else %}
+          <span class="badge">未設定</span>
+        {% endif %}
+        {% if d.end_at %}
+          <span>〜 {{ d.end_at.strftime("%Y-%m-%d") }}</span>
+        {% endif %}
+      </div>
+      <div>
+        <a href="/deals/{{ d.id }}"><strong>{{ d.title or "（無題）" }}</strong></a>
+      </div>
+      {% if d.summary %}
+        <div style="color: var(--muted);">{{ d.summary }}</div>
+      {% endif %}
+      <div class="deal__meta">
+        <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">元ページ</a>
+        <span>更新: {{ d.updated_at.strftime("%Y-%m-%d") }}</span>
+      </div>
+    </article>
+  {% endfor %}
+{% endblock %}
+

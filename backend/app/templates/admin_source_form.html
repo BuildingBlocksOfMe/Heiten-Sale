@@ -1,0 +1,37 @@
+{% extends "admin_layout.html" %}
+{% block title %}管理 - Source編集{% endblock %}
+{% block admin_content %}
+  <h1>{% if source and source.id %}Source編集{% else %}Source新規{% endif %}</h1>
+  <div class="card">
+    <form method="post" action="{{ action }}" class="grid2">
+      <div>
+        <label>種別</label>
+        <select name="type">
+          {% for t in types %}
+            <option value="{{ t }}" {% if source and source.type == t %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>名前</label>
+        <input name="name" value="{{ source.name if source else '' }}" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>URL</label>
+        <input name="url" required value="{{ source.url if source else '' }}" />
+      </div>
+      <div>
+        <label>キーワード（任意）</label>
+        <input name="keyword" value="{{ source.keyword if source else '' }}" />
+      </div>
+      <div>
+        <label>都道府県（任意）</label>
+        <input name="prefecture" value="{{ source.prefecture if source else '' }}" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

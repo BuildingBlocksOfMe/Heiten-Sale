@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}投稿 - 閉店・在庫一掃セール速報{% endblock %}
+{% block content %}
+  <h1>投稿</h1>
+  {% if flash %}
+    <div class="flash {% if flash_kind == 'error' %}flash--error{% endif %}">{{ flash }}</div>
+  {% endif %}
+
+  <div class="card">
+    <p style="color: var(--muted);">メールに届くワンタイムリンクをクリックすると投稿が確定します。</p>
+    <form method="post" action="/submit" class="grid2">
+      <div>
+        <label>メールアドレス</label>
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </div>
+      <div>
+        <label>都道府県（任意）</label>
+        <input name="prefecture" placeholder="例: 東京都" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>タイトル</label>
+        <input name="title" required placeholder="例: ○○店 閉店セール（在庫一掃）" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>概要（任意）</label>
+        <textarea name="summary" rows="4" placeholder="場所・期間・対象商品など"></textarea>
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>元ページURL（任意）</label>
+        <input name="url" placeholder="https://..." />
+      </div>
+      <div>
+        <label>終了日（任意）</label>
+        <input type="date" name="end_date" />
+      </div>
+      <div>
+        <label>タグ（任意, カンマ区切り）</label>
+        <input name="tags" placeholder="閉店,在庫一掃,家電" />
+      </div>
+
+      {% if turnstile_sitekey %}
+        <div style="grid-column: 1 / -1;">
+          <div class="cf-turnstile" data-sitekey="{{ turnstile_sitekey }}"></div>
+          <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        </div>
+      {% endif %}
+
+      <div style="grid-column: 1 / -1;">
+        <button type="submit">メールで確認リンクを送る</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

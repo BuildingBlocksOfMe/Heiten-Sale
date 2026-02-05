@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}投稿完了 - 閉店・在庫一掃セール速報{% endblock %}
+{% block content %}
+  <h1>投稿が完了しました</h1>
+  <div class="card">
+    <p><a href="/deals/{{ deal.id }}">公開ページへ</a></p>
+    <p style="color: var(--muted);">編集用リンクもメールに送りました（届かない場合は迷惑メールをご確認ください）。</p>
+    <p><a href="{{ edit_url }}">編集用リンク（今回だけ表示）</a></p>
+  </div>
+{% endblock %}
+

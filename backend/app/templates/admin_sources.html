@@ -1,0 +1,32 @@
+{% extends "admin_layout.html" %}
+{% block title %}管理 - Source{% endblock %}
+{% block admin_content %}
+  <div class="deal__meta" style="justify-content: space-between;">
+    <h1>Source</h1>
+    <div><a class="badge" href="/admin/sources/new">+ 新規</a></div>
+  </div>
+
+  {% for s in sources %}
+    <div class="card">
+      <div class="deal__meta">
+        <span class="badge">{{ s.type }}</span>
+        {% if s.is_enabled %}<span class="badge">enabled</span>{% else %}<span class="badge badge--danger">disabled</span>{% endif %}
+        {% if s.prefecture %}<span class="badge">{{ s.prefecture }}</span>{% endif %}
+      </div>
+      <div style="display:flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
+        <div>
+          <strong>{{ s.name or '(no name)' }}</strong>
+          <div style="color: var(--muted); font-size: 13px;">{{ s.url }}</div>
+          {% if s.keyword %}<div style="color: var(--muted); font-size: 13px;">keyword: {{ s.keyword }}</div>{% endif %}
+        </div>
+        <div style="display:flex; gap: 8px;">
+          <a class="badge" href="/admin/sources/{{ s.id }}/edit">編集</a>
+          <form method="post" action="/admin/sources/{{ s.id }}/toggle">
+            <button type="submit" class="btn-danger">{% if s.is_enabled %}無効化{% else %}有効化{% endif %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% endblock %}
+

@@ -1,0 +1,45 @@
+{% extends "admin_layout.html" %}
+{% block title %}管理 - Deal編集{% endblock %}
+{% block admin_content %}
+  <h1>{% if deal and deal.id %}Deal編集{% else %}Deal新規{% endif %}</h1>
+  <div class="card">
+    <form method="post" action="{{ action }}" class="grid2">
+      <div style="grid-column: 1 / -1;">
+        <label>タイトル</label>
+        <input name="title" required value="{{ deal.title if deal else '' }}" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>概要</label>
+        <textarea name="summary" rows="5">{{ deal.summary if deal else '' }}</textarea>
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>URL（任意）</label>
+        <input name="url" value="{{ deal.url if deal else '' }}" />
+      </div>
+      <div>
+        <label>都道府県</label>
+        <input name="prefecture" value="{{ deal.prefecture if deal else '' }}" />
+      </div>
+      <div>
+        <label>終了日（任意）</label>
+        <input type="date" name="end_date" value="{{ end_date_value }}" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>タグ（カンマ区切り）</label>
+        <input name="tags" value="{{ deal.tags if deal else '' }}" />
+      </div>
+      <div>
+        <label>ステータス</label>
+        <select name="status">
+          {% for s in statuses %}
+            <option value="{{ s }}" {% if deal and deal.status == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="display:flex; align-items:flex-end;">
+        <button type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

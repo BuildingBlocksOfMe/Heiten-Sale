@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card" style="margin-bottom: 12px;">
+    <div class="deal__meta" style="justify-content: space-between;">
+      <div style="display:flex; gap: 12px; flex-wrap: wrap;">
+        <a href="/admin/">ダッシュボード</a>
+        <a href="/admin/deals">Deal</a>
+        <a href="/admin/sources">Source</a>
+        <a href="/admin/reports">通報</a>
+        <a href="/admin/users">ユーザー</a>
+      </div>
+      <div><a href="/admin/logout">ログアウト</a></div>
+    </div>
+  </div>
+  {% block admin_content %}{% endblock %}
+{% endblock %}
+

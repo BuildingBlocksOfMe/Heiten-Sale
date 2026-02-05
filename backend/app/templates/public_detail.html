@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ deal.title }} - 閉店・在庫一掃セール速報{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="deal__meta">
+      {% if is_expired %}
+        <span class="badge badge--expired">終了</span>
+      {% endif %}
+      {% if deal.prefecture %}
+        <span class="badge">{{ deal.prefecture }}</span>
+      {% else %}
+        <span class="badge">未設定</span>
+      {% endif %}
+      {% if deal.end_at %}
+        <span>〜 {{ deal.end_at.strftime("%Y-%m-%d") }}</span>
+      {% endif %}
+    </div>
+    <h1>{{ deal.title }}</h1>
+    {% if deal.summary %}
+      <p style="color: var(--muted);">{{ deal.summary }}</p>
+    {% endif %}
+    <p><a href="{{ deal.url }}" target="_blank" rel="noopener noreferrer">元ページを開く</a></p>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0;" />
+
+    <h2>通報</h2>
+    <form method="post" action="/reports" class="grid2">
+      <input type="hidden" name="deal_id" value="{{ deal.id }}" />
+      <div>
+        <label>理由</label>
+        <input name="reason" placeholder="例: スパム / 誤情報 / リンク切れ" />
+      </div>
+      <div>
+        <label>詳細（任意）</label>
+        <input name="details" placeholder="任意" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit" class="btn-danger">通報する</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

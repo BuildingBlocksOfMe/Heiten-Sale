@@ -1,0 +1,24 @@
+{% extends "admin_layout.html" %}
+{% block title %}管理 - ユーザー{% endblock %}
+{% block admin_content %}
+  <h1>ユーザー</h1>
+  {% for u in users %}
+    <div class="card">
+      <div class="deal__meta">
+        <span class="badge">{{ u.email }}</span>
+        {% if u.is_frozen %}<span class="badge badge--danger">frozen</span>{% endif %}
+        {% if u.is_shadowbanned %}<span class="badge badge--danger">shadowban</span>{% endif %}
+        {% if u.last_posted_at %}<span style="color: var(--muted);">last={{ u.last_posted_at.strftime("%Y-%m-%d") }}</span>{% endif %}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <form method="post" action="/admin/users/{{ u.id }}/toggle-freeze">
+          <button type="submit" class="btn-danger">{% if u.is_frozen %}凍結解除{% else %}凍結{% endif %}</button>
+        </form>
+        <form method="post" action="/admin/users/{{ u.id }}/toggle-shadowban">
+          <button type="submit" class="btn-danger">{% if u.is_shadowbanned %}解除{% else %}シャドウバン{% endif %}</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+{% endblock %}
+

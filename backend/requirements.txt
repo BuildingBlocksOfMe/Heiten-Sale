@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+sqlmodel
+psycopg[binary]
+pydantic-settings
+httpx
+beautifulsoup4
+playwright
+itsdangerous

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}編集 - 閉店・在庫一掃セール速報{% endblock %}
+{% block content %}
+  <h1>投稿の編集</h1>
+  {% if flash %}
+    <div class="flash {% if flash_kind == 'error' %}flash--error{% endif %}">{{ flash }}</div>
+  {% endif %}
+  <div class="card">
+    <form method="post" action="/edit" class="grid2">
+      <input type="hidden" name="token" value="{{ token }}" />
+      <div>
+        <label>都道府県（任意）</label>
+        <input name="prefecture" value="{{ deal.prefecture or '' }}" />
+      </div>
+      <div>
+        <label>終了日（任意）</label>
+        <input type="date" name="end_date" value="{{ end_date_value }}" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>タイトル</label>
+        <input name="title" required value="{{ deal.title }}" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>概要（任意）</label>
+        <textarea name="summary" rows="5">{{ deal.summary or '' }}</textarea>
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>元ページURL（任意）</label>
+        <input name="url" value="{{ deal.url or '' }}" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label>タグ（任意, カンマ区切り）</label>
+        <input name="tags" value="{{ deal.tags or '' }}" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

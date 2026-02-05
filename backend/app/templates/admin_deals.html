@@ -1,0 +1,58 @@
+{% extends "admin_layout.html" %}
+{% block title %}管理 - Deal{% endblock %}
+{% block admin_content %}
+  <div class="deal__meta" style="justify-content: space-between;">
+    <h1>Deal</h1>
+    <div><a class="badge" href="/admin/deals/new">+ 新規</a></div>
+  </div>
+
+  <div class="card">
+    <form method="get" action="/admin/deals" class="grid2">
+      <div>
+        <label>検索</label>
+        <input name="q" value="{{ q or '' }}" />
+      </div>
+      <div>
+        <label>都道府県</label>
+        <input name="prefecture" value="{{ prefecture or '' }}" placeholder="空=すべて" />
+      </div>
+      <div>
+        <label>ステータス</label>
+        <select name="status">
+          <option value="" {% if not status %}selected{% endif %}>すべて</option>
+          {% for s in statuses %}
+            <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="display:flex; align-items:flex-end;">
+        <button type="submit">適用</button>
+      </div>
+    </form>
+  </div>
+
+  {% for d in deals %}
+    <div class="card">
+      <div class="deal__meta">
+        <span class="badge">{{ d.status }}</span>
+        {% if d.prefecture %}<span class="badge">{{ d.prefecture }}</span>{% endif %}
+        {% if d.flags_count and d.flags_count > 0 %}<span class="badge badge--danger">通報 {{ d.flags_count }}</span>{% endif %}
+        <span style="color: var(--muted);">via: {{ d.created_via }}</span>
+      </div>
+      <div style="display:flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
+        <div>
+          <strong>{{ d.title }}</strong>
+          <div style="color: var(--muted); font-size: 13px;">id={{ d.id }} / updated={{ d.updated_at.strftime("%Y-%m-%d") }}</div>
+        </div>
+        <div style="display:flex; gap: 8px;">
+          <a class="badge" href="/deals/{{ d.id }}" target="_blank">表示</a>
+          <a class="badge" href="/admin/deals/{{ d.id }}/edit">編集</a>
+          <form method="post" action="/admin/deals/{{ d.id }}/hide">
+            <button type="submit" class="btn-danger">非表示</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% endblock %}
+
